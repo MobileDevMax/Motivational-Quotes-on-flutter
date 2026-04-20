@@ -1,0 +1,85 @@
+import 'package:flutter/material.dart';
+import 'dart:math';
+
+void main() => runApp(MotivationQuotesApp());
+
+class MotivationQuotesApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Motivational Quotes',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: QuotesPage(),
+    );
+  }
+}
+
+class QuotesPage extends StatefulWidget {
+  @override
+  _QuotesPageState createState() => _QuotesPageState();
+}
+
+class _QuotesPageState extends State<QuotesPage> {
+  final List<String> quotes = [
+    "Believe you can and you're halfway there.",
+    "The only way to do great work is to love what you do.",
+    "Dream big and dare to fail.",
+    "Stay positive, work hard, make it happen.",
+    "Success is not the key to happiness. Happiness is the key to success.",
+    "Don’t watch the clock; do what it does. Keep going.",
+    "The harder you work for something, the greater you'll feel when you achieve it.",
+    "Dream it. Wish it. Do it.",
+    "Great things never come from comfort zones.",
+  ];
+
+  String currentQuote = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _showRandomQuote();
+  }
+
+  void _showRandomQuote() {
+    final random = Random();
+    setState(() {
+      currentQuote = quotes[random.nextInt(quotes.length)];
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Motivational Quotes'),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                currentQuote,
+                style: TextStyle(
+                  fontSize: 24,
+                  fontStyle: FontStyle.italic,
+                  color: Colors.black87,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 40),
+              ElevatedButton(
+                onPressed: _showRandomQuote,
+                child: Text('Show Another Quote'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
